@@ -175,3 +175,18 @@ GET - http://localhost:3000/api/emails/:id
 - The backend parses **only new unread emails**.
 - Once parsed, emails are marked as **Seen** in Gmail.
 - If you send a new email, it should appear after refreshing the frontend, without restarting the server.
+
+## 📬 API Testing (Postman)
+
+The Postman collection for all API endpoints is included in this repository.
+
+📁 Location: email-parser/postman
+
+### How to use
+
+1. Open Postman
+2. Click **Import**
+3. Select the JSON file
+4. Update the base URL if needed:
+   - Local: `http://localhost:3000/api`
+   - Deployed: `https://email-parser-17au.onrender.com/api`

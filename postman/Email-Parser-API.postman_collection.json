@@ -1,0 +1,98 @@
+{
+  "info": {
+    "_postman_id": "d4efb478-567b-4b44-b4bc-ddfe2b715f68",
+    "name": "Email Parser",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28528757"
+  },
+  "item": [
+    {
+      "name": "Get All Emails",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "emails"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "2",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Email by Id",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/697335c268ee2e6710c08f7c",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "emails",
+            "697335c268ee2e6710c08f7c"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Email",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"subject\": \"Manual Test Email\",\r\n  \"body\": \"This email was created via Postman\",\r\n  \"sender\": \"postman@test.com\",\r\n  \"received_at\": \"2026-01-23T12:00:00Z\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/emails",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "emails"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
