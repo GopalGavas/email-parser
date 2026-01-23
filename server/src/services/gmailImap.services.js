@@ -32,14 +32,26 @@ export const startGmailIngestion = () => {
         const fetcher = imap.fetch(results, { bodies: "" });
 
         fetcher.on("message", (msg) => {
-          msg.on("body", async (stream) => {
+          let buffer = "";
+
+          msg.on("body", (stream) => {
+            stream.on("data", (chunk) => {
+              buffer += chunk.toString("utf8");
+            });
+          });
+
+          msg.once("end", async () => {
             try {
-              const parsed = simpleParser(stream);
+              const parsed = await simpleParser(buffer);
 
               const emailData = {
-                subject: parsed.subject || "(No Subject)",
-                body: parsed.text || parsed.html || "(no readable content)",
-                sender: parsed.from?.value[0]?.address || "unknown",
+                subject: parsed.subject?.trim() || "(No Subject)",
+                body:
+                  parsed.text ||
+                  parsed.textAsHtml ||
+                  parsed.html ||
+                  "(No readable content)",
+                sender: parsed.from?.value?.[0]?.address || "unknown",
                 receivedAt: parsed.date || new Date(),
               };
 
