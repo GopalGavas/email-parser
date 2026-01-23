@@ -6,7 +6,7 @@ const app = express();
 
 app.use(express.json());
 
-app.use("email", emailRouter);
+app.use("/api/emails", emailRouter);
 
 app.use(errorHandler);
 
