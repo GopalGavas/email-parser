@@ -113,3 +113,65 @@ npm install
 ```bash
 npm run dev
 ```
+
+## 🧪 How to Test the Setup
+
+### ✅ Step 1: Send a test email
+
+Send an email to the Gmail account configured in your `.env`.
+
+Example email:
+
+- **Subject:** Test Email
+- **Body:** This is a demo email to check if the Gmail service is working.
+
+---
+
+### ✅ Step 2: Check Backend Logs
+
+In your backend terminal you should see:
+Email ingestion completed
+
+and no validation errors like `body: Path 'body' is required`.
+
+---
+
+### ✅ Step 3: Verify Data in MongoDB
+
+Open MongoDB Compass and check the `emails` collection.  
+You should see the parsed email stored with fields like:
+
+- `subject`
+- `body`
+- `sender`
+- `receivedAt`
+- `parsedAt`
+
+---
+
+### ✅ Step 4: Verify UI
+
+Open the frontend UI: http://localhost:5173
+
+You should see a list of parsed emails.  
+Click on any email to view its **subject and body**.
+
+---
+
+### ✅ Step 5: Test API Endpoints
+
+#### Fetch all emails
+
+GET - http://localhost:3000/api/emails
+
+#### Fetch email by ID
+
+GET - http://localhost:3000/api/emails/:id
+
+---
+
+### 🔁 Important Notes
+
+- The backend parses **only new unread emails**.
+- Once parsed, emails are marked as **Seen** in Gmail.
+- If you send a new email, it should appear after refreshing the frontend, without restarting the server.
